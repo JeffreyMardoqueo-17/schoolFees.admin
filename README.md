@@ -12,7 +12,22 @@ yarn dev
 pnpm dev
 # or
 bun dev
+
 ```
+src/
+ └─ app/
+     ├─ globals.css
+     ├─ layout.tsx           # Layout general de la app
+     ├─ page.tsx             # Página inicial (Login)
+     ├─ dashboard/           # Rutas protegidas (después del login)
+     │   ├─ layout.tsx       # Layout del dashboard (sidebar, header, footer, main)
+     │   ├─ page.tsx         # Página inicial del dashboard (Home)
+     │   └─ components/
+     │       ├─ Sidebar.tsx
+     │       ├─ Header.tsx
+     │       └─ Footer.tsx
+     └─ components/          # Componentes reutilizables generales
+
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 

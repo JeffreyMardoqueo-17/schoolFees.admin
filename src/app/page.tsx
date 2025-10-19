@@ -1,46 +1,51 @@
-import Image from "next/image";
+// src/app/page.tsx
+"use client";
 
-export default function Home() {
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+
+export default function LoginPage() {
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Aquí iría la lógica de autenticación
+    // Por ahora, simulamos login exitoso
+    router.push("/dashboard");
+  };
+
   return (
-    <div className="min-h-screen bg-neutral-100 text-neutral-900 font-sans">
-      {/* Header */}
-      <header className="bg-brand-800 text-neutral-100 p-6 flex justify-between items-center shadow-md">
-        <h1 className="text-2xl font-bold">My Dashboard</h1>
-        <nav className="flex gap-4">
-          <button className="bg-brand-600 hover:bg-brand-700 text-neutral-100 px-4 py-2 rounded-md transition">
-            Profile
-          </button>
-          <button className="bg-neutral-900 hover:bg-neutral-700 text-neutral-100 px-4 py-2 rounded-md transition">
-            Logout
-          </button>
-        </nav>
-      </header>
-
-      {/* Main content */}
-      <main className="p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-        {/* Card 1 */}
-        <div className="bg-white rounded-lg shadow p-6 flex flex-col items-start">
-          <h2 className="text-lg font-semibold mb-2 text-brand-800">Users</h2>
-          <p className="text-neutral-700 text-sm">1,245 active users</p>
-        </div>
-
-        {/* Card 2 */}
-        <div className="bg-white rounded-lg shadow p-6 flex flex-col items-start">
-          <h2 className="text-lg font-semibold mb-2 text-brand-800">Revenue</h2>
-          <p className="text-neutral-700 text-sm">$23,450 this month</p>
-        </div>
-
-        {/* Card 3 */}
-        <div className="bg-white rounded-lg shadow p-6 flex flex-col items-start">
-          <h2 className="text-lg font-semibold mb-2 text-brand-800">Tasks</h2>
-          <p className="text-neutral-700 text-sm">12 pending tasks</p>
-        </div>
-      </main>
-
-      {/* Footer */}
-      <footer className="bg-brand-900 text-neutral-100 p-6 mt-8 text-center">
-        <p>© 2025 Dashboard Example. All rights reserved.</p>
-      </footer>
+    <div className="flex items-center justify-center h-screen bg-gray-100">
+      <form
+        onSubmit={handleLogin}
+        className="bg-white p-8 rounded-lg shadow-md w-80"
+      >
+        <h1 className="text-2xl font-bold mb-6 text-center">Login</h1>
+        <input
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="w-full p-2 border border-gray-300 rounded mb-4"
+          required
+        />
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className="w-full p-2 border border-gray-300 rounded mb-4"
+          required
+        />
+        <button
+          type="submit"
+          className="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700"
+        >
+          Login
+        </button>
+      </form>
     </div>
   );
 }
